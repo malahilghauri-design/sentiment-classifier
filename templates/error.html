@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sentiment Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container narrow">
+    <header>
+        <h1>Sentiment Classifier</h1>
+    </header>
+    <div class="card">
+        <p>{{ message }}</p>
+        <p class="note"><a href="{{ url_for('index') }}">Return to the classifier</a>.</p>
+    </div>
+</div>
+</body>
+</html>

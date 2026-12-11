@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in. Sentiment Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container narrow">
+    <header>
+        <h1>Sentiment Classifier</h1>
+        <p>Log in to analyse text as negative, neutral, or positive.</p>
+    </header>
+    <div class="card">
+        <form method="post" action="{{ url_for('login') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required
+                   autocomplete="email" maxlength="254">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required
+                   autocomplete="current-password" maxlength="128">
+            <div class="button-row">
+                <button class="primary" type="submit">Log in</button>
+            </div>
+        </form>
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+        <p class="note">New here? <a href="{{ url_for('register') }}">Create an account</a>.</p>
+    </div>
+</div>
+</body>
+</html>

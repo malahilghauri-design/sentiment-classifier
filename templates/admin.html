@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin. Sentiment Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Admin</h1>
+        <p>Measured model results and retraining information.</p>
+    </header>
+    <nav class="topnav">
+        <span>{{ current_user.email }} ({{ current_user.role }})</span>
+        <a href="{{ url_for('index') }}">Classifier</a>
+        <form method="post" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="example" type="submit">Log out</button>
+        </form>
+    </nav>
+    <div class="card">
+        {% if metrics %}
+        {% set deployed = metrics.models[metrics.deployed_model] %}
+        <p>Deployed model: {{ metrics.deployed_model }}.
+        Dataset: {{ metrics.dataset }}.
+        Train rows: {{ metrics.train_rows }}.
+        Test rows: {{ metrics.test_rows }}.</p>
+        <div class="metrics-grid">
+            <div class="metric">
+                <div class="value">{{ deployed.accuracy }}</div>
+                <div class="label">Accuracy</div>
+            </div>
+            <div class="metric">
+                <div class="value">{{ deployed.macro_f1 }}</div>
+                <div class="label">Macro F1</div>
+            </div>
+            <div class="metric">
+                <div class="value">{{ deployed.weighted_f1 }}</div>
+                <div class="label">Weighted F1</div>
+            </div>
+        </div>
+        <p class="note">Full results are available to admins at
+        <a href="{{ url_for('admin_metrics') }}">the metrics endpoint</a>.
+        Retraining details are at
+        <a href="{{ url_for('admin_retraining_info') }}">the retraining information endpoint</a>.
+        Retraining itself is run locally from the command line, never from
+        the web interface.</p>
+        {% else %}
+        <p class="note">No evaluation results yet. Train the model first:
+        <code>python -m src.train</code></p>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>

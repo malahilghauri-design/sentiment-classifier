@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sentiment Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <h1>Sentiment Classifier</h1>
+        <p>Multi-class text sentiment analysis: negative, neutral, or positive.
+        Built with Python, scikit-learn and TF-IDF, trained on the TweetEval
+        sentiment dataset.</p>
+    </header>
+
+    <nav class="topnav">
+        <span>{{ current_user.email }} ({{ current_user.role }})</span>
+        {% if current_user.role == "admin" %}
+        <a href="{{ url_for('admin_page') }}">Admin</a>
+        {% endif %}
+        <form method="post" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="example" type="submit">Log out</button>
+        </form>
+    </nav>
+
+    <div class="card">
+        <form method="post" action="/">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label for="text">Type or paste text to analyse</label>
+            <textarea id="text" name="text" maxlength="2000" placeholder="e.g. I love this product, it works perfectly.">{{ text }}</textarea>
+            <div class="button-row">
+                <button class="primary" type="submit">Analyse sentiment</button>
+                {% for example in examples %}
+                <button class="example" type="button"
+                        data-example="{{ example }}">Try example {{ loop.index }}</button>
+                {% endfor %}
+            </div>
+        </form>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% if result %}
+        <h3>Prediction</h3>
+        <span class="badge {{ result.label }}">{{ result.label }}</span>
+        <p class="confidence">Confidence: {{ (result.confidence * 100) | round(1) }}%</p>
+
+        {% for label, prob in result.probabilities.items() %}
+        <div class="prob-row">
+            <span>{{ label }}</span>
+            <div class="bar-track">
+                <div class="bar-fill {{ label }}" data-width="{{ (prob * 100) | round(1) }}"></div>
+            </div>
+            <span>{{ (prob * 100) | round(1) }}%</span>
+        </div>
+        {% endfor %}
+
+        <h3>What the model saw after cleaning</h3>
+        <p class="cleaned">{{ result.cleaned_text }}</p>
+        {% endif %}
+    </div>
+
+    <h2>How it works</h2>
+    <div class="card">
+        <p>Each text is cleaned (lowercased, URLs and mentions removed),
+        English stop words are removed while keeping negation words such as
+        "not" and "never", and the remaining words are lemmatized with their
+        part of speech. The cleaned text is converted to TF-IDF features
+        (word uni-grams and bi-grams) and classified by Logistic Regression.
+        A Linear Support Vector Machine was trained the same way for
+        comparison; both results are shown below.</p>
+    </div>
+
+    {% if show_metrics and metrics %}
+    <h2>Measured results (held-out test set)</h2>
+    <div class="card">
+        {% set deployed = metrics.models[metrics.deployed_model] %}
+        {% set other = metrics.models['linear_svm'] %}
+        <div class="metrics-grid">
+            <div class="metric">
+                <div class="value">{{ (deployed.accuracy * 100) | round(1) }}%</div>
+                <div class="label">Accuracy (Logistic Regression)</div>
+            </div>
+            <div class="metric">
+                <div class="value">{{ deployed.macro_f1 }}</div>
+                <div class="label">Macro F1 (Logistic Regression)</div>
+            </div>
+            <div class="metric">
+                <div class="value">{{ deployed.weighted_f1 }}</div>
+                <div class="label">Weighted F1 (Logistic Regression)</div>
+            </div>
+        </div>
+
+        <h3>Per-class scores, Logistic Regression</h3>
+        <table>
+            <tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr>
+            {% for label, scores in deployed.per_class.items() %}
+            <tr>
+                <td>{{ label }}</td>
+                <td>{{ scores.precision }}</td>
+                <td>{{ scores.recall }}</td>
+                <td>{{ scores.f1 }}</td>
+                <td>{{ scores.support }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <h3>Comparison model: Linear SVM</h3>
+        <p class="note">Accuracy {{ (other.accuracy * 100) | round(1) }}%,
+        macro F1 {{ other.macro_f1 }}, weighted F1 {{ other.weighted_f1 }}.
+        Test set: {{ metrics.test_rows }} tweets;
+        train set: {{ metrics.train_rows }} tweets.</p>
+
+        {% if matrix_exists %}
+        <h3>Confusion matrix</h3>
+        <img class="matrix-img" src="/confusion-matrix.png"
+             alt="Confusion matrix on the test set">
+        {% endif %}
+    </div>
+    {% elif show_metrics %}
+    <h2>Measured results</h2>
+    <div class="card">
+        <p class="note">No evaluation results yet. Train the model first:
+        <code>python -m src.train</code></p>
+    </div>
+    {% endif %}
+
+    <footer>
+        Dataset: TweetEval sentiment (cardiffnlp/tweet_eval), official train/test split.
+        Labels: 0 negative, 1 neutral, 2 positive.
+        This is a research prototype; predictions on short or sarcastic text can be wrong.
+    </footer>
+
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
