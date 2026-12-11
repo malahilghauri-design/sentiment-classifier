@@ -1,0 +1,112 @@
+{
+  "dataset": "TweetEval sentiment (cardiffnlp/tweet_eval), official split",
+  "train_rows": 45615,
+  "test_rows": 12284,
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "train_label_counts": {
+    "neutral": 20673,
+    "positive": 17849,
+    "negative": 7093
+  },
+  "test_label_counts": {
+    "neutral": 5937,
+    "negative": 3972,
+    "positive": 2375
+  },
+  "models": {
+    "logistic_regression": {
+      "accuracy": 0.5884,
+      "macro_f1": 0.5839,
+      "weighted_f1": 0.5865,
+      "per_class": {
+        "negative": {
+          "precision": 0.5427,
+          "recall": 0.7148,
+          "f1": 0.617,
+          "support": 3972
+        },
+        "neutral": {
+          "precision": 0.6615,
+          "recall": 0.5131,
+          "f1": 0.5779,
+          "support": 5937
+        },
+        "positive": {
+          "precision": 0.5486,
+          "recall": 0.5655,
+          "f1": 0.5569,
+          "support": 2375
+        }
+      },
+      "confusion_matrix": [
+        [
+          2839,
+          895,
+          238
+        ],
+        [
+          2024,
+          3046,
+          867
+        ],
+        [
+          368,
+          664,
+          1343
+        ]
+      ],
+      "train_time_seconds": 29.2,
+      "vocab_size": 30000
+    },
+    "linear_svm": {
+      "accuracy": 0.5745,
+      "macro_f1": 0.5696,
+      "weighted_f1": 0.5755,
+      "per_class": {
+        "negative": {
+          "precision": 0.5651,
+          "recall": 0.5881,
+          "f1": 0.5764,
+          "support": 3972
+        },
+        "neutral": {
+          "precision": 0.6287,
+          "recall": 0.5504,
+          "f1": 0.587,
+          "support": 5937
+        },
+        "positive": {
+          "precision": 0.4922,
+          "recall": 0.6118,
+          "f1": 0.5455,
+          "support": 2375
+        }
+      },
+      "confusion_matrix": [
+        [
+          2336,
+          1267,
+          369
+        ],
+        [
+          1539,
+          3268,
+          1130
+        ],
+        [
+          259,
+          663,
+          1453
+        ]
+      ],
+      "train_time_seconds": 17.9,
+      "vocab_size": 30000
+    }
+  },
+  "best_model_by_macro_f1": "logistic_regression",
+  "deployed_model": "logistic_regression"
+}
