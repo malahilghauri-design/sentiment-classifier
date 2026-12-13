@@ -4,6 +4,27 @@ A text classification model that predicts whether a piece of text is
 **negative**, **neutral**, or **positive**. Built with Python and
 scikit-learn for an AI internship submission.
 
+## Headline comparison
+
+Question: how far do the trained models get past simple baselines on
+the same test tweets? Official TweetEval split: 45,615 training
+tweets, 12,284 test tweets. B0 and B1 were run 12 December 2026 with
+`python3 scripts/run_comparison.py`. P1 and P2 are the recorded full
+training run in `outputs/metrics.json`. Full data:
+`outputs/comparison.json`. Figure: `outputs/comparison.png`.
+
+| Condition | Accuracy | Macro F1 | Weighted F1 |
+| --- | --- | --- | --- |
+| B0 majority class | 0.4833 | 0.2172 | not recorded |
+| B1 TF-IDF plus Complement Naive Bayes, no lemmatisation | 0.5660 | 0.5681 | 0.5632 |
+| P1 Logistic Regression, shipped | 0.5884 | 0.5839 | 0.5865 |
+| P2 Linear SVM | 0.5745 | 0.5696 | 0.5755 |
+
+Honest reading: Logistic Regression leads, but only by 0.0158 macro
+F1 over the Naive Bayes baseline with no lemmatisation. About 41% of
+test tweets are still classified wrong. Claims and evidence:
+`docs/CLAIMS_LEDGER.md`. Reproduction steps: `REPRODUCIBILITY.md`.
+
 ## Dataset
 
 TweetEval sentiment (Cardiff NLP, `cardiffnlp/tweet_eval`), the official

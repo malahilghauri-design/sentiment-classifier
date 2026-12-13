@@ -1,0 +1,33 @@
+{
+  "dataset": "TweetEval sentiment, official split",
+  "train_rows": 45615,
+  "test_rows": 12284,
+  "conditions": [
+    {
+      "condition": "B0 majority class",
+      "accuracy": 0.4833,
+      "macro_f1": 0.2172
+    },
+    {
+      "condition": "B1 TF-IDF plus Complement Naive Bayes, no lemmatisation",
+      "accuracy": 0.566,
+      "macro_f1": 0.5681,
+      "weighted_f1": 0.5632,
+      "train_seconds": 31.2
+    },
+    {
+      "condition": "P1 Logistic Regression, shipped",
+      "accuracy": 0.5884,
+      "macro_f1": 0.5839,
+      "weighted_f1": 0.5865,
+      "train_seconds": 29.2
+    },
+    {
+      "condition": "P2 Linear SVM",
+      "accuracy": 0.5745,
+      "macro_f1": 0.5696,
+      "weighted_f1": 0.5755,
+      "train_seconds": 17.9
+    }
+  ]
+}

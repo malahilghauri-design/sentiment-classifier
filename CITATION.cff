@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Intelligent Multi-Class Natural Language Text Sentiment Classifier"
+abstract: "TF-IDF sentiment classification on TweetEval with majority, Naive Bayes, Logistic Regression and Linear SVM comparison."
+authors:
+  - family-names: Ghauri
+    given-names: Malahil
+    affiliation: "The Islamia University of Bahawalpur"
+date-released: 2026-12-12
+license: MIT
