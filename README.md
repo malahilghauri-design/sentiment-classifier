@@ -25,17 +25,23 @@ F1 over the Naive Bayes baseline with no lemmatisation. About 41% of
 test tweets are still classified wrong. Claims and evidence:
 `docs/CLAIMS_LEDGER.md`. Reproduction steps: `REPRODUCIBILITY.md`.
 
+## Demo
+
+Open `demo/index.html` locally, or view the raw file at
+https://raw.githubusercontent.com/malahilghauri-design/sentiment-classifier/main/demo/index.html
+The demo replays the recorded comparison below; it does not run a live model.
+
 ## Dataset
 
-TweetEval sentiment (Cardiff NLP, `cardiffnlp/tweet_eval`), the official
-official split. See `data/DATASET.md` for the full source note.
+TweetEval sentiment (Cardiff NLP, `cardiffnlp/tweet_eval`), the official split. See `data/DATASET.md` for the full source note.
 
 The train split holds 45,615 tweets (negative 7,093, neutral 20,673,
 positive 17,849). The test split holds 12,284 tweets (negative 3,972,
 neutral 5,937, positive 2,375).
 
-Note that the class balance differs between the two splits: the
-positive class is the largest in training but the smallest in testing.
+Note that the class balance differs between the two splits: neutral is
+the largest class in both, while positive is the second largest in
+training (17,849) but the smallest in testing (2,375).
 That is why macro F1, which treats every class equally, is the main
 metric here, not accuracy alone.
 

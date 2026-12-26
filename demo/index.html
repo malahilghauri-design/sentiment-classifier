@@ -1,49 +1,151 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sentiment Classifier by Malahil Ghauri</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Verdana,sans-serif;background:#fdf2f8;color:#4a1030;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(ellipse at 20% 0%,#db277733,transparent 55%),radial-gradient(ellipse at 90% 90%,#7c3aed2e,transparent 55%);pointer-events:none}
-.glow{position:fixed;width:46vw;height:46vw;border-radius:50%;filter:blur(100px);opacity:.32;pointer-events:none;animation:drift 13s ease-in-out infinite alternate}
-.g1{background:#db2777;right:-14vw;top:-16vw}.g2{background:#7c3aed;left:-18vw;bottom:-22vw;animation-delay:-6s}
-@keyframes drift{to{transform:translate(-5vw,5vh) scale(1.14)}}
-main{position:relative;max-width:1160px;margin:auto;padding:30px 22px 72px}
-.top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#9d5a7d;font-size:13px;letter-spacing:.13em;text-transform:uppercase}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;padding:52px 0 30px}
-h1{font-size:clamp(44px,7vw,82px);line-height:.96;margin:0 0 16px}h1 em{font-style:normal;color:#db2777}
-.tag{font-size:clamp(19px,2.6vw,27px);line-height:1.45;color:#9d5a7d;margin:0}
-.scene{background:#ffffff;border:2px solid #db277755;border-radius:26px;padding:20px;box-shadow:0 28px 70px #db277730;animation:float 6s ease-in-out infinite}
-.scene svg{width:100%;height:auto;display:block}.scene p{text-align:center;font-weight:700;color:#db2777;margin:8px 0 2px;font-size:18px}
-@keyframes float{50%{transform:translateY(-8px)}}
-.dash{stroke-dasharray:14 10;animation:dash 2.4s linear infinite}@keyframes dash{to{stroke-dashoffset:-48}}
-.pulse{transform-origin:center;animation:pulse 2.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}
-.spin{transform-origin:160px 155px;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.tilt{transform-origin:160px 120px;animation:tilt 4s ease-in-out infinite}@keyframes tilt{50%{transform:rotate(3deg)}}
-.rise{transform-origin:bottom;animation:rise 2.8s ease-in-out infinite}@keyframes rise{50%{transform:scaleY(.82)}}
-.scan{animation:scan 3.4s ease-in-out infinite}@keyframes scan{50%{transform:translateY(165px)}}
-.q{padding:24px;border-left:7px solid #7c3aed;background:#ffffff;border-radius:26px;font-size:19px;line-height:1.65}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin:26px 0}
-.card{padding:22px;background:#ffffff;border:1px solid #db277744;border-top:7px solid var(--c);border-radius:26px;transition:.3s}
-.card:hover{transform:translateY(-7px) rotate(-.5deg);box-shadow:0 22px 48px #db277733}
-.card span{color:#9d5a7d;text-transform:uppercase;letter-spacing:.1em;font-size:12px}.card strong{display:block;font-size:34px;margin:10px 0 6px;color:var(--c)}.card small{color:#9d5a7d;font-size:15px}
-h2{font-size:34px;margin:42px 0 18px}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.step{padding:22px;border-radius:26px;background:linear-gradient(150deg,var(--c),#7c3aed);color:#fff;min-height:145px;transition:.3s}
-.step:hover{transform:translateY(-6px) scale(1.02)}.step b{font-size:42px;opacity:.55}.step h3{font-size:22px;margin:10px 0 0}
-table{width:100%;border-collapse:collapse;background:#ffffff;border-radius:26px;overflow:hidden}
-th,td{padding:16px;text-align:left;border-bottom:1px solid #db277733}th{background:#db2777;color:#fff}tr:hover td{background:#7c3aed18}
-.limit{margin-top:34px;padding:22px;border:2px dashed #0891b2;background:#ffffff;border-radius:26px;line-height:1.65}
-footer{margin-top:42px;color:#9d5a7d;line-height:1.7}footer a{color:#db2777;font-weight:700}
-.reveal{opacity:0;transform:translateY(24px);transition:.75s}.reveal.on{opacity:1;transform:none}
-@media(max-width:760px){.hero{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-</style></head><body><div class="glow g1"></div><div class="glow g2"></div><main>
-<div class="top"><span>Malahil Ghauri</span><span>BS Artificial Intelligence student</span><span>Measured results, honest limits</span></div>
-<section class="hero"><div><h1>Sentiment Classifier</h1><p class="tag">A simple model, measured without decoration.</p></div>
-<div class="scene"><svg viewBox="0 0 320 310" role="img" aria-label="mood illustration"><circle cx="105" cy="140" r="62" fill="#0891b2" opacity=".9"/><circle cx="82" cy="125" r="8" fill="#fff"/><circle cx="128" cy="125" r="8" fill="#fff"/><path d="M75 160 Q105 190 135 160" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="225" cy="170" r="52" fill="#db2777" opacity=".9"/><circle cx="207" cy="158" r="7" fill="#fff"/><circle cx="243" cy="158" r="7" fill="#fff"/><path d="M200 198 Q225 178 250 198" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></svg><p>A baseline before the big model</p></div></section>
-<section class="q reveal"><b>Research question.</b> How far does logistic regression get on sentiment before any deep model is needed?</section>
-<section class="grid reveal"><article class="card" style="--c:#db2777"><span>Best accuracy</span><strong>0.5884</strong><small>logistic regression</small></article><article class="card" style="--c:#7c3aed"><span>Model</span><strong>Logistic regression</strong><small>simple baseline</small></article><article class="card" style="--c:#0891b2"><span>Lesson</span><strong>Baseline first</strong><small>measure before scaling</small></article><article class="card" style="--c:#db2777"><span>Data</span><strong>Text reviews</strong><small>labelled</small></article></section>
-<h2 class="reveal">How it works</h2><section class="steps reveal"><article class="step" style="--c:#db2777"><b>01</b><h3>Clean the text</h3></article><article class="step" style="--c:#7c3aed"><b>02</b><h3>Vectorise words</h3></article><article class="step" style="--c:#0891b2"><b>03</b><h3>Train the classifier</h3></article><article class="step" style="--c:#db2777"><b>04</b><h3>Measure accuracy</h3></article></section>
-<h2 class="reveal">Measured comparison</h2><section class="reveal"><table><tr><th>Method or set</th><th>Result</th><th>Reading</th></tr><tr><td>Logistic regression</td><td><b>0.5884 accuracy</b></td><td>Best measured</td></tr></table></section>
-<section class="limit reveal"><b>Honest limits.</b> Accuracy is modest and reported as measured. Sarcasm and context remain hard.</section>
-<footer>Built and measured by Malahil Ghauri, BS AI student at The Islamia University of Bahawalpur. Code, docs, claims ledger and reproduction notes live in the repository.<br>
-<a href="https://github.com/malahilghauri-design/sentiment-classifier">github.com/malahilghauri-design/sentiment-classifier</a></footer></main>
-<script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentiment Classifier — measured results by Malahil Ghauri</title>
+<meta name="description" content="TF-IDF sentiment classification on the official TweetEval split: logistic regression accuracy 0.5884, macro F1 0.5839, compared with majority and Naive Bayes baselines.">
+<style>
+:root{--ink:#43122b;--mut:#7c4a63;--rose:#c2185b;--rose2:#e91e63;--violet:#6d28d9;--teal:#0e7490;--paper:#fff7fa;--card:#ffffff;--line:#f3c6d8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.12}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:50;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:4px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,247,250,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav .in{max-width:1080px;margin:auto;padding:10px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+nav b{color:var(--rose)}nav a{color:var(--ink);text-decoration:none;font-size:15px}nav a:hover{color:var(--rose);text-decoration:underline}
+main{max-width:1080px;margin:auto;padding:8px 20px 64px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:44px 0 20px}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--rose);font-weight:700}
+h1{font-size:clamp(38px,6vw,64px);margin:8px 0 14px}h1 em{font-style:normal;color:var(--rose)}
+.tag{font-size:19px;color:var(--mut);margin:0}
+.scene{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 18px 44px rgba(194,24,91,.13)}
+.scene svg{width:100%;height:auto;display:block}.scene p{text-align:center;color:var(--rose);font-weight:700;margin:8px 0 2px}
+.bob{animation:bob 4.5s ease-in-out infinite}.bob2{animation:bob 5.5s ease-in-out infinite reverse}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.dots circle{animation:blink 1.8s ease-in-out infinite}.dots circle:nth-child(2){animation-delay:.3s}.dots circle:nth-child(3){animation-delay:.6s}
+@keyframes blink{50%{opacity:.25}}
+h2{font-size:30px;margin:44px 0 14px}
+.q{border-left:6px solid var(--violet);background:var(--card);border-radius:0 18px 18px 0;padding:18px 22px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:18px;padding:18px}
+.card span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.card strong{display:block;font-size:32px;color:var(--c);margin:6px 0 2px}.card small{color:var(--mut)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+label{font-weight:700;display:block;margin-bottom:8px}
+select,button{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--rose);background:#fff;color:var(--ink)}
+button{background:var(--rose);color:#fff;cursor:pointer;font-weight:700}button:hover{background:var(--rose2)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.bar-row{display:grid;grid-template-columns:150px 1fr 76px;gap:12px;align-items:center;margin:12px 0}
+.bar{height:18px;background:#fbe4ee;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--violet));border-radius:99px;transition:width .6s ease}
+.readout{font-size:18px;margin:14px 0 0}.readout b{color:var(--rose)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--rose);color:#fff}tr:last-child td{border-bottom:0}
+.limit{border:2px dashed var(--teal);background:var(--card);border-radius:18px;padding:20px 22px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.step b{color:var(--rose);font-size:26px}.step h3{margin:6px 0 4px}.step p{margin:0;color:var(--mut)}
+footer{margin-top:44px;color:var(--mut)}footer a{color:var(--rose);font-weight:700}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.bar-row{grid-template-columns:104px 1fr 64px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<a class="skip" href="#main">Skip to main content</a>
+<nav aria-label="Page sections"><div class="in"><b>Sentiment Classifier</b><a href="#results">Results</a><a href="#explore">Explore</a><a href="#method">Method</a><a href="#limits">Limits</a></div></nav>
+<main id="main">
+<section class="hero"><div>
+<p class="eyebrow">Malahil Ghauri · BS Artificial Intelligence</p>
+<h1>Reading the mood of a tweet, <em>measured honestly</em></h1>
+<p class="tag">A TF-IDF classifier that labels text negative, neutral or positive, tested on 12,284 held-out TweetEval tweets against simple baselines.</p>
+</div>
+<div class="scene"><svg viewBox="0 0 340 260" role="img" aria-label="Three speech bubbles showing positive, neutral and negative moods">
+<g class="bob"><path d="M28 42 h118 a16 16 0 0 1 16 16 v62 a16 16 0 0 1 -16 16 h-72 l-26 26 v-26 h-20 a16 16 0 0 1 -16 -16 v-62 a16 16 0 0 1 16 -16z" fill="#0e7490" transform="translate(14,0)"/>
+<circle cx="72" cy="82" r="8" fill="#fff"/><circle cx="116" cy="82" r="8" fill="#fff"/><path d="M72 108 Q94 128 116 108" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+<g class="bob2"><path d="M196 30 h112 a16 16 0 0 1 16 16 v58 a16 16 0 0 1 -16 16 h-64 l-24 24 v-24 h-24 a16 16 0 0 1 -16 -16 v-58 a16 16 0 0 1 16 -16z" fill="#c2185b"/>
+<circle cx="232" cy="68" r="7" fill="#fff"/><circle cx="272" cy="68" r="7" fill="#fff"/><path d="M232 98 Q252 82 272 98" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+<g class="bob"><rect x="118" y="168" width="118" height="62" rx="16" fill="#6d28d9"/><path d="M150 230 l-6 22 30 -22z" fill="#6d28d9"/>
+<circle cx="152" cy="194" r="7" fill="#fff"/><circle cx="200" cy="194" r="7" fill="#fff"/><line x1="152" y1="214" x2="200" y2="214" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
+<g class="dots" fill="#c2185b"><circle cx="52" cy="226" r="6"/><circle cx="76" cy="226" r="6"/><circle cx="100" cy="226" r="6"/></g>
+</svg><p>Negative, neutral, positive — three labels, one honest score</p></div></section>
+
+<section class="q"><b>Research question.</b> How far does a classical TF-IDF model get on tweet sentiment before any deep model is needed, and how much does it beat simply guessing the majority class?</section>
+
+<section class="grid" aria-label="Headline measured results">
+<article class="card" style="--c:#c2185b"><span>Best accuracy</span><strong>0.5884</strong><small>Logistic regression, 12,284 test tweets</small></article>
+<article class="card" style="--c:#6d28d9"><span>Best macro F1</span><strong>0.5839</strong><small>Every class counted equally</small></article>
+<article class="card" style="--c:#0e7490"><span>Majority baseline</span><strong>0.4833</strong><small>Accuracy from always guessing neutral</small></article>
+<article class="card" style="--c:#c2185b"><span>Still wrong</span><strong>About 41%</strong><small>Of test tweets, reported as measured</small></article>
+</section>
+
+<h2 id="explore">Explore the measured comparison</h2>
+<section class="panel">
+<div class="controls">
+<div><label for="cond">Choose a condition</label>
+<select id="cond">
+<option value="b0">B0 majority class</option>
+<option value="b1">B1 TF-IDF plus Complement Naive Bayes</option>
+<option value="p1" selected>P1 Logistic Regression, shipped</option>
+<option value="p2">P2 Linear SVM</option>
+</select></div>
+</div>
+<div id="bars" aria-hidden="true">
+<div class="bar-row"><span>Accuracy</span><div class="bar"><i id="barAcc"></i></div><b id="valAcc"></b></div>
+<div class="bar-row"><span>Macro F1</span><div class="bar"><i id="barMac"></i></div><b id="valMac"></b></div>
+<div class="bar-row"><span>Weighted F1</span><div class="bar"><i id="barWei"></i></div><b id="valWei"></b></div>
+</div>
+<p class="readout" id="readout" aria-live="polite"></p>
+<p>Official TweetEval split: 45,615 training tweets and 12,284 test tweets. B1 was run without lemmatisation; the shipped model keeps negation words such as “not”, so “not good” does not become “good”. This page replays recorded results only — it does not run a live model.</p>
+</section>
+
+<h2 id="results">Measured comparison table</h2>
+<div class="tblwrap"><table>
+<caption style="text-align:left;padding:13px 16px;color:var(--mut)">Same test tweets for every condition. Full data in outputs/comparison.json.</caption>
+<thead><tr><th scope="col">Condition</th><th scope="col">Accuracy</th><th scope="col">Macro F1</th><th scope="col">Weighted F1</th></tr></thead>
+<tbody>
+<tr><td>B0 majority class</td><td>0.4833</td><td>0.2172</td><td>not recorded</td></tr>
+<tr><td>B1 TF-IDF plus Complement Naive Bayes, no lemmatisation</td><td>0.5660</td><td>0.5681</td><td>0.5632</td></tr>
+<tr><td><b>P1 Logistic Regression, shipped</b></td><td><b>0.5884</b></td><td><b>0.5839</b></td><td><b>0.5865</b></td></tr>
+<tr><td>P2 Linear SVM</td><td>0.5745</td><td>0.5696</td><td>0.5755</td></tr>
+</tbody></table></div>
+<p>Honest reading: logistic regression leads, but by only 0.0158 macro F1 over the Naive Bayes baseline. Per class, neutral recall is weakest at 0.5131; negative F1 is 0.6170 and positive F1 is 0.5569 for the shipped model.</p>
+
+<h2 id="method">How it works</h2>
+<section class="steps">
+<article class="step"><b>1</b><h3>Clean the text</h3><p>Lowercase, drop URLs and mentions, keep hashtag words and negations, then lemmatise.</p></article>
+<article class="step"><b>2</b><h3>Vectorise</h3><p>TF-IDF over word unigrams and bigrams, 30,000 features.</p></article>
+<article class="step"><b>3</b><h3>Train two models</h3><p>Logistic regression and a linear SVM, both class-balanced.</p></article>
+<article class="step"><b>4</b><h3>Measure, then ship</h3><p>Logistic regression won on macro F1 and gives per-class probabilities.</p></article>
+</section>
+
+<h2 id="limits">Honest limits</h2>
+<section class="limit">
+<p><b>This is a TF-IDF baseline, not a transformer.</b> It scores words, not meaning, so sarcasm, irony and slang often fool it. It was trained on tweets, so long formal text is outside its domain. Neutral tweets are the hardest: recall 0.5131, made worse by the class-balance shift between the train and test splits. It has no context beyond two-word phrases and cannot explain a label beyond the cleaned text it saw.</p>
+</section>
+
+<footer>Built and measured by Malahil Ghauri, BS AI student at The Islamia University of Bahawalpur. Code, claims ledger and reproduction notes live in the repository.<br>
+<a href="https://github.com/malahilghauri-design/sentiment-classifier">github.com/malahilghauri-design/sentiment-classifier</a></footer>
+</main>
+<script>
+"use strict";
+var DATA={
+ b0:{name:"B0 majority class",acc:0.4833,mac:0.2172,wei:null,note:"Always guessing neutral already gets 0.4833 accuracy, which is why macro F1 is the main metric."},
+ b1:{name:"B1 TF-IDF plus Complement Naive Bayes",acc:0.5660,mac:0.5681,wei:0.5632,note:"A strong simple baseline without lemmatisation."},
+ p1:{name:"P1 Logistic Regression, shipped",acc:0.5884,mac:0.5839,wei:0.5865,note:"Best measured condition, ahead of Naive Bayes by 0.0158 macro F1. About 41% of test tweets are still wrong."},
+ p2:{name:"P2 Linear SVM",acc:0.5745,mac:0.5696,wei:0.5755,note:"Close behind logistic regression, with no per-class probabilities."}
+};
+var sel=document.getElementById("cond");
+function fmt(v){return v===null?"not recorded":v.toFixed(4);}
+function render(){
+ var d=DATA[sel.value];
+ document.getElementById("barAcc").style.width=(d.acc*100)+"%";
+ document.getElementById("barMac").style.width=(d.mac*100)+"%";
+ document.getElementById("barWei").style.width=(d.wei===null?0:d.wei*100)+"%";
+ document.getElementById("valAcc").textContent=fmt(d.acc);
+ document.getElementById("valMac").textContent=fmt(d.mac);
+ document.getElementById("valWei").textContent=fmt(d.wei);
+ document.getElementById("readout").innerHTML="<b>"+d.name+":</b> accuracy "+fmt(d.acc)+", macro F1 "+fmt(d.mac)+", weighted F1 "+fmt(d.wei)+". "+d.note;
+}
+sel.addEventListener("change",render);
+render();
+</script>
 </body></html>
